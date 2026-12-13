@@ -3,6 +3,13 @@
   hosts: all
   become: yes
   tasks:
+    # Debian doesn't create /var/run/reboot-required on its own (Ubuntu does)
+    - name: Install reboot-notifier
+      apt:
+        name: reboot-notifier
+        state: present
+        update_cache: yes
+
     - name: Update apt cache
       apt:
         update_cache: yes

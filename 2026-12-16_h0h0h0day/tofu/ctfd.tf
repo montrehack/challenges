@@ -2,7 +2,7 @@ resource "incus_instance" "ctfd" {
   name   = "h0h0h0-${var.H0H0_YEAR}-ctfd"
   project = data.incus_project.montrehack.name
 
-  image  = "images:ubuntu/26.04/cloud"
+  image  = "images:debian/13/cloud"
   type = "virtual-machine"
   profiles = [data.incus_profile.default.name]
 
