@@ -65,7 +65,7 @@ resource "cloudflare_record" "ctfd_dns_ipv6" {
   zone_id = data.cloudflare_zone.montrehack.id
   name    = "h0h0h0day"
   type    = "AAAA"
-  content = var.CHALLENGE_EXTERNAL_IPV6
+  content = var.CTFD_EXTERNAL_IPV6
   ttl     = 3600
   proxied = false
 }
