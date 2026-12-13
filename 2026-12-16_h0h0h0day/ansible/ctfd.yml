@@ -6,10 +6,9 @@
     domain_name: "h0h0h0day.montrehack.ca"
 
   tasks:
-  - name: Install packages (rng-tools helps with entropy in the cloud)
+  - name: Install packages
     package: name={{ item }} state=latest
     with_items:
-    - rng-tools
     - rsync
 
   - include_tasks: "tasks/install-docker.yml"

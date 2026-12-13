@@ -5,19 +5,21 @@
       - curl
       - gnupg
       - lsb-release
+      - python3-debian  # required by deb822_repository
     state: present
     update_cache: true
 
-- name: Add Docker GPG key
-  apt_key:
-    url: https://download.docker.com/linux/ubuntu/gpg
-    state: present
-
+# apt-key is gone since apt 3.0 (Ubuntu 25.04+), deb822 + signed_by replaces it
 - name: Add Docker APT repository
-  apt_repository:
-    repo: "deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+  deb822_repository:
+    name: docker
+    types: deb
+    uris: https://download.docker.com/linux/ubuntu
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: stable
+    architectures: amd64
+    signed_by: https://download.docker.com/linux/ubuntu/gpg
     state: present
-    filename: docker
 
 - name: Update apt and install Docker CE
   apt:

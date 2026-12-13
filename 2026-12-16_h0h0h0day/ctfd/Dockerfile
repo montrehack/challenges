@@ -1,4 +1,4 @@
-FROM ctfd/ctfd:3.8.1
+FROM ctfd/ctfd:3.8.9
 
 # Install git
 USER root

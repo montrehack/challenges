@@ -16,5 +16,7 @@ data "incus_network" "default" {
 
 # Upstream Cloudflare
 data "cloudflare_zone" "montrehack" {
-  name = "montrehack.ca" # Your domain name
+  filter = {
+    name = "montrehack.ca" # Your domain name
+  }
 }

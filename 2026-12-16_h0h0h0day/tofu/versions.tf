@@ -2,21 +2,20 @@ terraform {
   required_providers {
     cloudflare = {
       source  = "cloudflare/cloudflare"
-      # temporary pin on 4.48 because 4.49 had checksum issues
-      version = "~> 4.48.0"
+      version = "~> 5.30"
     }
-    null = {
-      source = "hashicorp/null"
-      version = "~> 2.1.2"
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.9"
     }
     tls = {
       source  = "hashicorp/tls"
-      version = "~> 4.0"
+      version = "~> 4.4"
     }
     incus = {
       source  = "lxc/incus"
-      version = "~> 0.1"
+      version = "~> 1.2"
     }
   }
-  required_version = ">= 0.13"
+  required_version = ">= 1.10"
 }

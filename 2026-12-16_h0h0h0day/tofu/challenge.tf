@@ -2,7 +2,7 @@ resource "incus_instance" "challenge" {
   name   = "h0h0h0-${var.H0H0_YEAR}-challenge"
   project = data.incus_project.montrehack.name
 
-  image  = "images:ubuntu/24.04/cloud"
+  image  = "images:ubuntu/26.04/cloud"
   type = "virtual-machine"
   profiles = [data.incus_profile.default.name]
 
@@ -52,18 +52,18 @@ resource "incus_network_forward" "challenge_forward_v6" {
 }
 
 # DNS
-resource "cloudflare_record" "challenge_dns_ipv4" {
+resource "cloudflare_dns_record" "challenge_dns_ipv4" {
   zone_id = data.cloudflare_zone.montrehack.id
-  name    = "challenges"
+  name    = "challenges.montrehack.ca"
   type    = "A"
   content = var.CHALLENGE_EXTERNAL_IPV4
   ttl     = 3600
   proxied = false
 }
 
-resource "cloudflare_record" "challenge_dns_ipv6" {
+resource "cloudflare_dns_record" "challenge_dns_ipv6" {
   zone_id = data.cloudflare_zone.montrehack.id
-  name    = "challenges"
+  name    = "challenges.montrehack.ca"
   type    = "AAAA"
   content = var.CHALLENGE_EXTERNAL_IPV6
   ttl     = 3600
