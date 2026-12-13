@@ -11,3 +11,7 @@ ansible/inventory.yml
 /env.sh
 .env
 /.secrets/
+
+# Metadata
+/backup/
+/stats/

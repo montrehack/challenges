@@ -88,21 +88,3 @@ To resync only files without rerunning the whole ansible playbook:
     ansible-playbook -i inventory.yml ctfd.yml --tags resync-files
     cd ../
 
-
-== Troubleshooting
-
-=== toomanyrequests: Problems pulling images from DockerHub
-
-This is caused because DigitalOcean uses small networks for IPv6 and DockerHub considers /64 as source networks for IPv6 meaning that our instances are almost always hitting limits for unregistered accounts pulls caused by others.
-
-As of now, we found no Docker specific fix, a quick workaround is to disable IPv6 entirely. Create the file `/etc/sysctl.d/60-ipv6-disable.conf` with:
-
-    net.ipv6.conf.all.disable_ipv6 = 1
-    net.ipv6.conf.default.disable_ipv6 = 1
-    net.ipv6.conf.lo.disable_ipv6 = 1
-
-Reload config with:
-
-    service procps force-reload
-
-Note that because of this workaround, the DNS entries have IPv6 disabled otherwise IPv6 networks don't fallback to IPv4 leading to timeouts because nothing is listening for IPv6.
