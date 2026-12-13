@@ -1,0 +1,13 @@
+---
+- hosts: challenge
+  gather_facts: True
+
+  tasks:
+  - include_tasks: "tasks/install-docker.yml"
+
+  - name: Create destination directory
+    file:
+      path: "/srv/h0h0h0day"
+      state: directory
+
+  # TODO: synchronize current directory but honor .gitignore or something to avoid leaking secrets
